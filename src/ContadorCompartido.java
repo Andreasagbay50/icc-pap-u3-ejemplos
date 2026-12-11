@@ -1,0 +1,15 @@
+public class ContadorCompartido {
+    private int value;
+    public   ContadorCompartido() {
+        value = 0;
+    }
+
+    public void incrementar(){
+        value++;
+
+    }
+    public  int getValue(){
+        return value;
+    }
+    
+}

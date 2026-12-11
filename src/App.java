@@ -1,0 +1,51 @@
+public class App {
+    public static void main(String[] args) throws Exception {
+        System.out.println("Inicio:" + Thread.currentThread().getName());
+        //runEjemplo1();
+      // runEjemplo2();
+       //runEjemplo3();
+        runEjemplo4();
+    }
+    private static void runEjemplo4() throws InterruptedException {
+        System.out.println("Ejemplo 4");
+        Thread hilo = new HiloEstados("Hilo ejm");
+        System.out.println("Estado:" + hilo.getState());
+        hilo.start();
+        System.out.println("Estado:" + hilo.getState());
+        Thread.sleep(500);
+        System.out.println("Estado:" + hilo.getState());
+        hilo.join();
+        System.out.println("Estado:" + hilo.getState());
+    }
+    /**Crear dos hilos (procesos paralelos) que modifiquen un recurso
+     * compartido.
+     * El recursp se crea en main hilo pricipal
+     */
+
+    private static void runEjemplo3() {
+        System.out.println("Ejemplo 3");
+        ContadorCompartido c = new ContadorCompartido();
+         Thread hiloA = new HiloIncrementador("Inc A", c);
+               Thread hiloB = new HiloIncrementador("Inc B", c);
+
+         hiloA.start();
+         hiloB.start();
+
+       
+    }
+    private static void runEjemplo2() {
+        System.out.println("Ejemplo 2");
+        HiloProceso procesoA = new HiloProceso("Proceso A");
+         HiloProceso procesoB = new HiloProceso("Proceso B");
+         procesoA.run();
+         procesoB.start();
+         System.out.println("Contiene el hilo principal ");
+    }
+    private static void runEjemplo1(){
+        System.out.println(" Ejemplo 1 ");
+
+        HiloProceso proceso = new HiloProceso("proceso A");
+        proceso.start();
+
+    }
+}
